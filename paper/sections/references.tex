@@ -1,0 +1,78 @@
+\pagenext
+\section{Context and limitations}\label{sec:context}
+\head{Relation to earlier work.}
+Completion-time fluctuations in enzyme kinetics were investigated by Barato
+and Seifert~\cite{bs}, and stochastic periods in reversible cycles by Wierenga,
+ten Wolde and Becker~\cite{wtb}. Gingrich and Horowitz~\cite{gh} related current
+fluctuations to first-passage times at large thresholds. Neri~\cite{neri}
+developed a martingale treatment of first-passage problems for additive
+observables. Bounds on the skewness and kurtosis of a steady current at fixed
+observation time~\cite{pt} concern a different distribution. In closely related
+work Petkov~\cite{petkov} treats a three-state lower bound for first-passage
+skewness and discusses the initial phase. Our optimization uses the quadratic
+equation specific to the two-state ring. We draw no conclusion about upper
+bounds for larger rings.
+
+\head{Conventions in the source.}
+Our $A$ is the natural logarithm of the product ratio. The displayed
+Eq.~(16) in the cited preprint version of~\cite{wb} shows the product ratio
+alone. The logarithm is consistent with zero affinity at equilibrium, the stated
+uniform forward-to-backward ratio $\ee^{A/\Omega}$ for $\Omega$ sites and the
+formulas in Eqs.~(18), (19) and~(22). The entropy increments in Section~\ref{sec:main}
+follow the marked link of its two-state tilted generator. Our comparisons of
+optimality refer to this convention. We do not attribute a correction to an
+unexamined edition.
+
+\head{Provenance and review.}
+This research note and repository were prepared using OpenAI Codex for the
+mathematical derivation, literature search, drafting, Lean proofs and computational
+checks. The publishing account is \href{https://github.com/godot-attendant}{godot-attendant}.
+No independent human review of the translation from the physical model to the
+formal statements is claimed. The \repo{docs/literature.md}{search record}
+describes the scope and limitations of the prior-work check.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4.5pt plus 1pt}
+\bibitem{wb}
+T.~Wampler and A.~C.~Barato,
+\emph{Skewness and kurtosis in stochastic thermodynamics},
+J. Phys. A: Math. Theor. \textbf{55}, 014002 (2022).
+\doi{10.1088/1751-8121/ac3b0c}.
+The comparison uses
+\href{https://arxiv.org/pdf/2110.14540v1}{arXiv:2110.14540v1} (2021),
+pp.~3, 6--10, especially Table~1 on p.~9.
+\bibitem{bs}
+A.~C.~Barato and U.~Seifert,
+\emph{Skewness and kurtosis in statistical kinetics},
+Phys. Rev. Lett. \textbf{115}, 188103 (2015).
+\doi{10.1103/PhysRevLett.115.188103}.
+\bibitem{wtb}
+H.~Wierenga, P.~R.~ten Wolde and N.~B.~Becker,
+\emph{Quantifying fluctuations in reversible enzymatic cycles and clocks},
+Phys. Rev. E \textbf{97}, 042404 (2018).
+\doi{10.1103/PhysRevE.97.042404}.
+\bibitem{gh}
+T.~R.~Gingrich and J.~M.~Horowitz,
+\emph{Fundamental bounds on first passage time fluctuations for currents},
+Phys. Rev. Lett. \textbf{119}, 170601 (2017).
+\doi{10.1103/PhysRevLett.119.170601}.
+\bibitem{neri}
+I.~Neri,
+\emph{Martingale approach for first-passage problems of time-additive observables
+in Markov processes},
+\href{https://arxiv.org/abs/2504.03441v3}{arXiv:2504.03441v3} (2026).
+\doi{10.1088/1751-8121/adbfe2}.
+\bibitem{pt}
+K.~Ptaszy\'nski,
+\emph{Bounds on skewness and kurtosis of steady-state currents},
+Phys. Rev. E \textbf{106}, 024119 (2022).
+\doi{10.1103/PhysRevE.106.024119}.
+\bibitem{petkov}
+S.~Petkov,
+\emph{A sharp lower bound for entropy first-passage skewness in a three-state
+Markov ring}, \href{https://hexagonmath.org/2611.00566v1}{Hexagon 2611.00566v1}
+(18 November 2026), preprint.
+\end{thebibliography}
+\endgroup

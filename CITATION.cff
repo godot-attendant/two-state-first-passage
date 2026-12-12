@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research note and its Lean formalization."
+title: "Sharp first-passage bounds for a two-state Markov ring"
+type: software
+authors:
+  - name: "godot-attendant"
+    website: "https://github.com/godot-attendant"
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/godot-attendant/two-state-first-passage"
+url: "https://github.com/godot-attendant/two-state-first-passage/releases/tag/v1.0.0"
+abstract: >-
+  A research note and Lean 4 formalization of the attainable region,
+  upper and lower bounds, and inverse problem for two scaled
+  first-passage cumulants on a two-state Markov ring. AI-assisted
+  derivation, writing, proof development and checks with OpenAI Codex.
+keywords:
+  - "first passage"
+  - "stochastic thermodynamics"
+  - "Markov chains"
+  - "Lean 4"
+  - "formal verification"

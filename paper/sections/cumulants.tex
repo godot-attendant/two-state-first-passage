@@ -1,0 +1,55 @@
+\pagenext
+\section{From a transform to four cumulants}\label{sec:jets}
+For $s=0$, Lemma~\ref{lem:trunc} gives
+$\Prb(N_k>n)\le\beta^k d(0)^n$, so the passage is almost surely finite.
+For each real $s$ covered by the lemma, the nonnegative integrands in the truncated
+expectations increase to $\ee^{-sT_k}$. Monotone convergence and the error bound give
+\begin{equation}\label{eq:transform}
+ \E\ee^{-sT_k}=M(s)^k,\qquad -\epsilon<s<\infty
+\end{equation}
+for some $\epsilon>0$ depending only on the rates. In particular the passage time
+has an exponential moment. This proves the differentiability needed to extract
+cumulants without differentiating the sequence $H_n$ term by term.
+
+\subsection{A dimensionless branch}
+Put $\tau=a/D$, $r=\tau s$ and $g(r)=-\log M(s)$. Since
+$B-R=U+V+as+s^2$, division of the quadratic by $DM$ gives the implicit equation
+\begin{equation}\label{eq:implicit}
+ \underbrace{\frac{c+1}{2}(\ee^{g}-1)+\frac{c-1}{2}(\ee^{-g}-1)}_{\Phi(g)}
+ = r+\frac{c-t}{2}r^2,\qquad g(0)=0.
+\end{equation}
+Here $U/D=(c+1)/2$, $V/D=(c-1)/2$ and $D/a^2=(c-t)/2$. In particular,
+\begin{equation}\label{eq:branch}
+ L(r)=c+r+\frac{c-t}{2}r^2,\qquad
+ g(r)=\log\!\left(\frac{L(r)+\sqrt{L(r)^2-c^2+1}}{c+1}\right).
+\end{equation}
+The radicand and the argument of the logarithm both equal one at the origin.
+The expression is analytic there. Its fourth-order regularity suffices for the proof.
+
+\subsection{Differentiation at the origin}
+Write $g_j=g^{(j)}(0)$. The first four derivatives of $\Phi$ at zero are $1,c,1,c$.
+Differentiating \eqref{eq:implicit} successively yields the triangular system
+\begin{align*}
+ g_1&=1,\\
+ g_2+cg_1^2&=c-t,\\
+ g_3+3cg_1g_2+g_1^3&=0,\\
+ g_4+4cg_1g_3+3cg_2^2+6g_1^2g_2+cg_1^4&=0.
+\end{align*}
+Since the log-Laplace transform is $-kg(\tau s)$, our sign convention gives
+$\kappa_j=(-1)^{j+1}k\tau^j g_j$. Solving in order gives
+\begin{equation}\label{eq:cumulants}
+ \begin{aligned}
+ \kappa_1&=k\tau,&\kappa_2&=k\tau^2t,\\
+ \kappa_3&=k\tau^3(3ct-1),&
+ \kappa_4&=k\tau^4\bigl(3ct^2+6(2c^2-1)t-3c\bigr).
+ \end{aligned}
+\end{equation}
+Thus $\tau$ is the mean time to advance one level, and $t=\kappa_2(T_1)/\tau^2$.
+Substitution into \eqref{eq:SK} eliminates both $\tau$ and $k$. In particular,
+\[
+ \frac{S^2}{A}=\frac{(3ct-1)^2}{t^3},\qquad
+ \frac KA=3c+\frac{6(2c^2-1)}{t}-\frac{3c}{t^2}.
+\]
+These are the polynomials in \eqref{eq:polys} with $y=1/t$. To justify maximizing
+the square of $S$, we still need the sign of $\kappa_3$. The range of $t$ gives
+that sign and fixes the domain of the optimization.

@@ -1,0 +1,72 @@
+\pagenext
+\section{Formal verification and independent checks}\label{sec:verify}
+The companion \href{\repository}{Lean~4 project} is pinned to Lean and Mathlib
+v4.36.0. The family of models is the structure \source{JumpLaw}{Passage.Rates}.
+Its fields are four real rates, proofs of strict positivity and a proof of $wz<uv$.
+The observable is defined from the limit of a sum over marked jump pairs.
+Ordinary iterated derivatives at zero are applied to the negative logarithm
+of this limit. This distinction matters since equality of two functions only at
+zero would be insufficient to compute their derivatives.
+
+\subsection{What the kernel checks}
+The bridge between \eqref{eq:jump} and \eqref{eq:cumulants} has three steps.
+First, integration of the two exponential channels supplies the path factors.
+Second, the proof compares the path sums with the admissible root on a two-sided
+neighborhood of zero. Local equality there permits replacement of the limit by
+an elementary function before differentiating. Third, the proof differentiates
+the implicit equation through fourth order and normalizes the signed statistics.
+The order arguments use algebraic differences such as \eqref{eq:gaps}.
+
+\begin{table}[ht]
+\centering
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.45\linewidth}p{.51\linewidth}@{}}
+\toprule
+Claim & Selected declarations in \code{Passage}\\
+\midrule
+Channel integrals and pair weights &
+ \source{JumpLaw}{channel\_eval}, \source{JumpLaw}{Rates.paths\_eq\_trunc}\\
+Truncation error and convergence &
+ \source{PassageLimit}{trunc\_error}, \source{Transform}{Rates.paths\_near\_zero}\\
+Logarithm and cumulants &
+ \source{Transform}{Rates.logPassage\_germ}, \source{Physical}{Rates.first\_four}\\
+All levels and the attainable image &
+ \source{Physical}{Rates.threshold\_independent}, \source{Joint}{physical\_joint}\\
+Upper bounds and attainment &
+ \source{Physical}{physical\_envelopes}, \source{Theorem}{transitions}\\
+Efficient parameters and lower bounds &
+ \source{Tradeoff}{frontier}, \source{Tradeoff}{lower\_envelopes}, \source{Endpoints}{lower\_attainment}\\
+Identification of the transform &
+ \source{Recovery}{Rates.transform\_identified}\\
+Exact fixed-affinity witnesses &
+ \source{Examples}{skew\_witness}, \source{Examples}{kurt\_witness}\\
+\bottomrule
+\end{tabular}
+\caption{\small Each linked name opens the relevant source file. The
+\repo{docs/proof-map.md}{proof map} includes the definitions and subsidiary lemmas.}
+\end{table}
+
+\subsection{Boundary of the formalization}
+The paper supplies the probability-space interpretation of the finite path sums,
+nonexplosion, the use of monotone convergence on path space, the relation between
+log-transform derivatives and probabilistic cumulants, and uniqueness of the law
+from its Laplace transform. The Lean result for recovery is equality of the rescaled
+transforms. The regularity of the optimized envelopes, their asymptotics, the
+general threshold argument of Section~\ref{sec:entropy} and the literature
+comparison are also paper arguments.
+
+\subsection{Reproduction}
+From the repository root, run \code{lake exe cache get}, then \code{lake build}
+and \code{lake env lean Audit.lean}. The \repo{Audit.lean}{audit} lists transitive
+axiom dependencies. The wrapper \repo{scripts/verify.py}{\code{python scripts/verify.py}}
+checks those results and runs a second arithmetic calculation. In the latter,
+\repo{scripts/check_examples.py}{\code{check\_examples.py}} solves the quadratic in
+$\mathbb Q[s]/(s^5)$ in physical time, raises the series to the target power and
+takes its formal logarithm. It reproduces Table~\ref{tab:gains} and checks all
+288 positive-drift quadruples in $\{1,\ldots,5\}^4$ at $k=1,2,7$. The script also recovers
+all 288 relative variances from the two ratios and the bias. A separate check
+sums single-jump path weights for rates $(2,2,1,1)$ and verifies
+\eqref{eq:error} at $s=3/10,0,-3/20$ for pair budgets from zero to 64.
+
+With \code{--replay}, Lean runs \code{replayFromImports} on each module in a separate process.
+The kernel checks the declarations again using the imported environment of that module.

@@ -1,0 +1,56 @@
+\pagenext
+\section{The first-passage transform}\label{sec:paths}
+For outgoing rates $\lambda,\mu$, the joint density of waiting $h>0$ and then using the
+first link is $\lambda\ee^{-(\lambda+\mu)h}$. Integrating the discounted density gives
+\begin{equation}\label{eq:jump}
+ C(\lambda,\mu;s)=\int_0^\infty\lambda\ee^{-(\lambda+\mu)h}\ee^{-sh}\,\dd h
+ =\frac{\lambda}{s+\lambda+\mu},\qquad s>-\lambda-\mu.
+\end{equation}
+The two marks have total weight one at $s=0$. The process alternates between sites
+with exit rates $r_1=u+w$ and $r_2=v+z$. Bounded exit rates give nonexplosion.
+Each return to site~1 starts a fresh pair of jumps. An upward crossing can occur only
+on the second jump. Thus observing the process at pair boundaries misses no first hit.
+
+\subsection{A finite path sum}
+Let $N_k$ be the number of jump pairs through the first hit and set
+$H_n(k;s)=\E[\ee^{-sT_k}\mathbf{1}_{\{N_k\le n\}}]$, with the integrand taken as zero
+off the event. Write $B=(s+r_1)(s+r_2)$. For $s>-\min(r_1,r_2)$, multiplying two
+weights from \eqref{eq:jump} gives $U/B$ for a gain, $V/B$ for a loss, and
+$(uz+wv)/B$ for the two possible returns without a gain. Suppressing $s$,
+\begin{equation}\label{eq:rec}
+ \begin{aligned}
+ H_n(0)&=1,\qquad H_0(k+1)=0,\\
+ B H_{n+1}(k+1)&=U H_n(k)+R H_n(k+1)+V H_n(k+2).
+ \end{aligned}
+\end{equation}
+The argument $k$ denotes remaining distance. A backward pair increases it by one.
+
+\begin{lemma}[Geometric truncation error]\label{lem:trunc}
+Set $\beta=p/q>1$ and $d=(2pq+R)/B$. Suppose $s>-\min(r_1,r_2)$, $B>2pq+R$ and
+$0\le M\le\beta$ satisfies $BM=U+RM+VM^2$. For all $n,k\ge0$,
+\begin{equation}\label{eq:error}
+ 0\le M^k-H_n(k)\le\beta^k d^n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The error vanishes at distance zero. Its recursion at positive distances is the same
+positive linear combination as in \eqref{eq:rec}, since $M^k$ is a fixed point.
+At $n=0$ the error for $k>0$ is $M^k\le\beta^k$. If the bound holds at $n$, the
+upper bound at $(n+1,k+1)$ follows from
+\[
+ \frac{\beta^k d^n}{B}(U+R\beta+V\beta^2)=\beta^{k+1}d^{n+1}.
+\]
+The lower bound propagates by positivity. This proves both estimates by induction.
+\end{proof}
+
+\subsection{Selecting the root}
+At $s=0$ the two roots are $1$ and $U/V$, with $1<\beta<U/V$. Moreover
+$B(0)-(2pq+R)=(p-q)^2>0$. For $s\ge0$, the polynomial
+$U+(R-B)M+VM^2$ is positive at zero, nonpositive at one and strictly decreasing
+on $[0,1]$, since its derivative is at most $V-U<0$. The smaller root is
+\begin{equation}\label{eq:root}
+ M(s)=\frac{2U}{B-R+\sqrt{(B-R)^2-4UV}} .
+\end{equation}
+All strict inequalities required in Lemma~\ref{lem:trunc} persist in an open
+neighborhood of zero by continuity. This includes small negative $s$ for which
+$M$ may exceed one. The margin $\beta>1$ is essential to this step.

@@ -1,0 +1,51 @@
+\pagenext
+\section{The trade-off and an inverse result}\label{sec:inverse}
+A parameter is efficient if no feasible change weakly increases both statistics and
+strictly increases at least one. Because $S>0$ and $A$ is fixed, the same order
+applies to the coordinates in \eqref{eq:image}.
+
+\begin{proposition}[Efficient set]\label{prop:pareto}
+The efficient parameters are exactly $[\ys,\yk]$.
+\end{proposition}
+\begin{proof}
+Below $\ys$ both coordinates increase up to $\ys$. Above $\yk$ both decrease.
+In the intervening interval, any move to the left lowers $G_c$ and any move to the
+right, if feasible, lowers $F_c$. These strict comparisons follow from
+\eqref{eq:slopes}, including at the endpoints.
+\end{proof}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/joint.pdf}
+\caption{\small The shaded region in (a) is the feasible interval in $y$ at each $A$,
+with the dashed lower edge excluded. In (b) the open circle is the missing endpoint
+and the filled dark circle denotes uniform rates. The short highlighted arc connects
+the two optima. The axes use the normalized coordinates of \eqref{eq:image}.}
+\label{fig:joint}
+\end{figure}
+\begin{theorem}[Recovery of the rescaled law]\label{thm:inverse}
+At known $A>0$, exact values of $S$ and $K$ determine $t$ and the distribution
+of $T_m/\tau$ for every positive integer $m$. The two input statistics can come
+from different positive integer levels of the same model.
+\end{theorem}
+\begin{proof}
+Let $f=S^2/A$ and $g_0=K/A$. The second identity of \eqref{eq:gaps} gives at most
+two candidates,
+\begin{equation}\label{eq:recover}
+  y=\yvert\pm\sqrt{\frac{G_c(\yvert)-g_0}{3c}} .
+\end{equation}
+Discard candidates outside $(1/c,b]$. Suppose two distinct candidates $y<z$
+remain. Then $y+z=2\yvert$ and $1<c<\yvert<2$. Direct subtraction gives
+\[
+ F_c(y)-F_c(z)=(z-y)
+ \bigl[3(\yvert-c)(3c-\yvert)-(\yvert-y)^2\bigr].
+\]
+Now $0<\yvert-y<2(\yvert-c)$, and $4(\yvert-c)<3(3c-\yvert)$ follows
+from $c^2<7$. Hence $F_c(y)>F_c(z)$. Exactly one candidate has $F_c=f$.
+Recover $t=1/y$, then insert $c,t$ in \eqref{eq:branch} to obtain
+$\E\exp(-rT_m/\tau)=\exp(-m g(r))$ for every $r\ge0$. Uniqueness of the
+Laplace transform on $[0,\infty)$ proves the claim.
+\end{proof}
+The recovered quantities are dimensionless. A common rescaling of all rates
+changes $\tau$ without changing either statistic. Measurement error can move an
+observed pair off the curve. The theorem concerns exact data and gives a
+consistency check, without a statistical estimator for noisy data.

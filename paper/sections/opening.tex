@@ -1,0 +1,58 @@
+\thispagestyle{opening}
+\noindent\kicker{STOCHASTIC THERMODYNAMICS}\hfill
+{\small\sffamily\color{muted}12 December 2026\enspace / \enspace v1.0.0}
+\par\vspace{4pt}\noindent{\color{sea}\rule{\linewidth}{1.3pt}}
+\par\vspace{10pt}
+\noindent{\fontsize{26}{28}\selectfont\bfseries\color{ink}Sharp first-passage bounds for a\\[1pt]two-state Markov ring\par}
+\vspace{5pt}
+\noindent{\large\color{muted}Skewness, excess kurtosis and recovery of the rescaled law\par}
+\vspace{10pt}
+\noindent\href{https://github.com/godot-attendant}{\textbf{godot-attendant}}\hfill
+{\small\sffamily\href{\repository}{Source and proofs}\enspace / \enspace
+\repo{docs/proof-map.md}{Theorem index}}
+\par\vspace{12pt}
+\noindent\begingroup\setlength{\fboxsep}{11pt}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2pt\relax}
+\kicker{ABSTRACT}\par\smallskip
+\noindent
+Which four positive rates maximize the skewness or excess kurtosis of a cycle completion
+time at fixed thermodynamic affinity? For the two-state ring with two distinguishable
+links, both statistics are functions of a single reciprocal variance. We find its exact
+half-open range and give the complete joint image. Uniform rates maximize the two
+statistics up to different affinities, $2.63391579\ldots$ and $3.05714184\ldots$.
+Two rational rate quadruples give strict improvements below the numerical transition
+values in the 2021 preprint of Wampler and Barato. We also determine the lower envelopes,
+the region of competing objectives and a converse result. At known affinity, the two
+scaled statistics together determine the distribution of the passage time in units of
+its one-cycle mean. The calculation applies at every positive integer level from the
+regeneration site. A Lean~4 development verifies the marked jump integrals, the
+limit of the path sums, its derivatives and the optimization.
+\end{minipage}}\endgroup
+\par\medskip
+\section{Question and scope}\label{sec:scope}
+The affinity of a molecular cycle fixes the ratio of forward and backward rate products.
+It leaves considerable freedom to distribute the waiting time among transitions. A
+useful test case is the smallest ring that retains a measurable cycle current. Two
+states suffice if the two connecting links remain distinguishable. A current separates
+those links even though a record of state visits alone cannot.
+
+Wampler and Barato~\cite{wb} studied the dependence of scaled first-passage
+skewness and kurtosis on the cycle affinity. For unicyclic networks, their preprint
+gives numerical upper branches beyond a change of optimizer. We solve this optimization
+for two states, with the cycle-edge convention of their two-state generator.
+The key simplification is that every pair of jumps returns to the same state.
+The resulting quadratic equation contains only one free shape parameter after fixing
+the affinity and the unit of time.
+
+\head{The inverse question.}
+A single statistic can correspond to two different variances. Measuring the other
+statistic resolves this ambiguity, even when the two measurements use different
+integer cycle counts. In Section~\ref{sec:inverse} we give the reconstruction and
+show why it determines a time-rescaled distribution but leaves the individual
+transition rates underdetermined.
+
+\head{What the comparison covers.}
+All numerical comparisons refer to \href{https://arxiv.org/pdf/2110.14540v1\#page=9}{arXiv:2110.14540v1,
+Table~1}, specifically the row for two states. We have not independently checked that
+table in the journal edition. This note makes no claim of priority. The model, the
+choice of threshold and the boundary of the formal proof are specified below.

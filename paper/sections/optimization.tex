@@ -1,0 +1,65 @@
+\pagenext
+\section{Which rates realize the extrema?}\label{sec:opt}
+\subsection{An explicit inverse for the feasible interval}
+At fixed $p>q>0$, the arithmetic--geometric mean inequality gives
+$a\ge a_0=2(p+q)$. Equality requires $u=v=p$ and $w=z=q$. Conversely, for
+any finite $a\ge a_0$ put
+\begin{equation}\label{eq:inverse}
+ w=z=q,\quad m=\frac{a-2q}{2},\quad
+ u=m+\sqrt{m^2-p^2},\qquad v=\frac{p^2}{u}.
+\end{equation}
+Since $m\ge p$, these rates are positive and $v=m-\sqrt{m^2-p^2}$. The sum
+is $a$ and both products have the required values. The form $p^2/u$ avoids a
+subtraction of nearly equal numbers for large $a$.
+
+The map $a\mapsto c-2D/a^2$ is strictly increasing and has limit $c$. Its value
+at $a_0$ is $(p+q)/(2(p-q))=1/b$. Consequently
+\begin{equation}\label{eq:range}
+  1/b\le t<c,\qquad 1/c<y\le b,\qquad
+  a=\sqrt{\frac{2D}{c-1/y}}.
+\end{equation}
+Every $y$ in this interval gives a finite quadruple by \eqref{eq:inverse}.
+The open endpoint would require unbounded $a$ at fixed products. Since $x,c$
+depend only on $p/q=\ee^{A/2}$, fixing only $A$ gives exactly the same image.
+For example, one may use $p=\ee^{A/2}$ and $q=1$. The inequality
+$y\le b<2<3c$ implies $3ct-1>0$, hence $S>0$ by \eqref{eq:cumulants}.
+
+\subsection{Global optimization and equality}
+On the feasible interval,
+\begin{equation}\label{eq:slopes}
+ F_c'(y)=3(3c-y)(c-y),\qquad G_c'(y)=6c(\yvert-y).
+\end{equation}
+The first factor $3c-y$ is positive, and $1/c<c<\yvert$. Thus both maxima
+are unique in $y$ and given by \eqref{eq:Smax}--\eqref{eq:Kmax}.
+Equivalently, the interior losses factor as
+\begin{equation}\label{eq:gaps}
+ F_c(c)-F_c(y)=(c-y)^2(4c-y),\qquad
+ G_c(\yvert)-G_c(y)=3c(\yvert-y)^2 .
+\end{equation}
+If $b\le c$, both maxima occur at $b$. Otherwise $\ys=c<\yk$ and there is
+no common maximizing quadruple. The inverse construction supplies rates for
+each extremum in either case. This completes the proof of Theorem~\ref{thm:max}.
+\hfill$\square$
+
+\begin{corollary}[Loss of uniform optimality]\label{cor:switch}
+Uniform rates maximize $S$ precisely for $A\le\AS$, and $K$ precisely for
+$A\le\AK$, where
+\begin{align}
+ \AS&=4\atanh(1/\sqrt3)=2.633915793849633\ldots,\label{eq:as}\\
+ \AK&=4\atanh\!\sqrt{\sqrt2-1}=3.057141838961996\ldots.\label{eq:ak}
+\end{align}
+\end{corollary}
+\begin{proof}
+The identity $2xc=1+x^2$ converts $2x\le c$ to $3x^2\le1$ and
+$2x\le2c-1/c$ to $x^4+2x^2\le1$. Because $x=\tanh(A/4)$ increases
+from zero to one, solving these inequalities gives the stated thresholds.
+\end{proof}
+\head{An example.}
+With $p=4$ and $q=1$ we have $c=17/15<b=6/5<\yvert$.
+Skewness is maximized at $y=17/15$ with $a=\sqrt{3825/32}$.
+Substituting this $a$ into \eqref{eq:inverse} gives a maximizing quadruple.
+Excess kurtosis is maximized instead at $a=10$, the uniform endpoint.
+
+For $A\downarrow0$, the two maxima tend to $3\sqrt2$ and $30$, respectively.
+For $A\to\infty$, $c\to1$ and $\ys,\yk\to1$, giving
+$S_{\max}\sim2\sqrt A$ and $K_{\max}\sim6A$. These limits agree with~\cite{wb}.

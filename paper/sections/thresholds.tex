@@ -1,0 +1,65 @@
+\pagenext
+\section{From whole cycles to an entropy threshold}\label{sec:entropy}
+The finite-level claim of Theorem~\ref{thm:max} uses a specific regeneration site
+and places the entire affinity on one link. A different distribution of the entropy
+increments along a cycle can change a finite-threshold law. On the lifted chain we
+can describe exactly what survives as the threshold grows.
+
+\subsection{Changing the increment convention}
+Let the forward steps from site~1 and site~2 carry increments $d_1,d_2$ with
+$d_1+d_2=A>0$, and give each reverse step the negative of its forward increment.
+The choice $d_1=\log(u/z)$ and $d_2=\log(v/w)$ describes the jump contributions
+to medium entropy in the usual units. The cycle counter uses $d_1=0,d_2=A$.
+Number the lifted sites $1_j,2_j$ by $2j,2j+1$, respectively. Define
+\begin{equation}\label{eq:potential}
+  W(2j)=jA,\qquad W(2j+1)=jA+d_1 .
+\end{equation}
+A trajectory from index $i$ to index $n$ accumulates $W(n)-W(i)$ by telescoping.
+Adding a fixed state-dependent boundary term merely changes $d_1$ while keeping
+the cycle sum fixed.
+
+\begin{proposition}[Large positive levels]\label{prop:threshold}
+Fix the rates, the two real increments and an initial distribution on the two
+phases. Let $\mathcal T_H$ be the first time the accumulated observable is at least
+$H>0$. For $j=1,\ldots,4$,
+\begin{equation}\label{eq:asympt}
+ \kappa_j(\mathcal T_H)=\frac{H}{A}\,\kappa_j(T_1)+O(1)
+ \qquad(H\to\infty).
+\end{equation}
+It follows that the skewness and excess kurtosis scaled by $\sqrt H$ and $H$
+converge to the values in Theorem~\ref{thm:max}.
+\end{proposition}
+\begin{proof}
+Conditional on the initial index $i\in\{0,1\}$, let $n_i$ be the least integer $n$
+with $W(n)-W(i)\ge H$. It exists because $W(n)=nA/2+O(1)$. For large $H$,
+$n_i>i$ and $n_i-i=2H/A+O(1)$. The lifted process has nearest-neighbor steps,
+so its first visit to the target set is exactly its first hit of $n_i$, even if $W$
+decreases on one of the two forward steps.
+
+By the strong Markov property, the successive times needed to set new record
+indices are independent. Their laws alternate between two distributions depending
+on the starting phase. The sum of one of each has the law of $T_1$ in either
+order. Both durations have a finite exponential moment, since each is nonnegative
+and their sum has one by \eqref{eq:transform}. Put $N=\lfloor H/A\rfloor$.
+For each initial phase we thus have $N+O(1)$ complete pairs and possibly one
+additional record time.
+
+For clarity about a mixture of phases, factor $M(s)^N$ out of the conditional
+transforms before averaging. Each residual factor is an integer power of $M$
+with bounded exponent, times either one or a single record-time transform.
+There are finitely many such factors at fixed rates. Each is analytic near zero
+and equals one at zero, as does every mixture with the fixed initial weights.
+Their logarithms have bounded derivatives through order four. Taking logarithms
+and differentiating proves \eqref{eq:asympt}. Substitution in the two ratios
+gives the limits since $\kappa_2(T_1)>0$.
+\end{proof}
+\head{A finite-level distinction.}
+Take $(u,v,w,z)=(4,4,1,1)$ and $H=\log4$. For medium entropy a gain of one
+lifted step is sufficient. With the cycle counter one needs two net steps,
+since the counted jump carries the full $\log16$. The two record times are
+identically distributed here. Their sum has mean $\tau=2/3$, so the respective
+mean passage times are $1/3$ and $2/3$.
+
+The estimate in \eqref{eq:asympt} is pointwise in the rates. It does not justify interchanging a supremum
+over rates with the threshold limit. The extension in this section is a paper proof.
+The Lean theorems concern the finite integer cycle counter.

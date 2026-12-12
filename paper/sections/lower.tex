@@ -1,0 +1,53 @@
+\pagenext
+\section{Lower envelopes and finite-rate attainment}\label{sec:lower}
+The two endpoints of the feasible interval give a second application of the joint
+image. In the fixed-affinity problem the left endpoint has physical meaning even
+though no finite positive quadruple realizes its variance.
+
+\begin{proposition}[Sharp infima]\label{prop:lower}
+Write $P(r)=r^4-12r^3-18r^2-12r+9$. For all $A>0$,
+\begin{align}
+ \inf \frac{S^2}{A}&=\min\{F_c(1/c),F_c(b)\},\label{eq:lowerS}\\
+ \inf \frac KA&=\min\{G_c(1/c),G_c(b)\}.\label{eq:lowerK}
+\end{align}
+The first infimum is attained precisely when $P(x^2)\le0$, and the second
+precisely when $2x^2\ge1$. Whenever attained, equality requires uniform rates.
+\end{proposition}
+\begin{proof}
+On this interval each polynomial increases strictly to the left of its
+maximizer and decreases strictly to its right, wherever those sides exist. On the closed interval the minimum is at an
+endpoint. Continuity and the construction \eqref{eq:inverse} allow $y$ to approach
+$1/c$ from above. Any point strictly between the endpoints has value strictly
+greater than the smaller endpoint value. At $b$ equality is possible exactly
+when its value does not exceed the value at $1/c$. Substitution yields
+\begin{align}
+ F_c(b)-F_c(1/c)&=\frac{x P(x^2)}{2(1+x^2)^3},\label{eq:ldiffS}\\
+ G_c(b)-G_c(1/c)&=\frac{6x(1-2x^2)}{1+x^2}.\label{eq:ldiffK}
+\end{align}
+Since $0<x<1$, these signs give both tests, including equality at a crossover.
+\end{proof}
+The quartic is strictly decreasing on $[0,1]$ since
+$P'(r)=4r^3-36r^2-36r-12<0$ there. Its endpoint values are $9$ and $-32$.
+If $\rho$ denotes its unique root in $(0,1)$, the two lower-envelope switches
+therefore occur at
+\begin{equation}\label{eq:lowercross}
+  4\atanh\sqrt{\rho}=3.07613482\ldots,\qquad
+  4\atanh(1/\sqrt2)=3.52549434\ldots.
+\end{equation}
+These are different from the upper-envelope switches of Corollary~\ref{cor:switch}.
+
+\subsection{Connection to the biased random walk}
+For a biased walk with forward and backward rates $\lambda>\mu>0$ and
+$\log(\lambda/\mu)=A$, the transform $M_1$ of the time to advance one step
+satisfies $(\lambda+\mu+s)M_1=\lambda+\mu M_1^2$. The linear time variable
+$r=s/(\lambda-\mu)$ turns this into \eqref{eq:implicit} with $t=c$. Thus its
+two normalized statistics are exactly $F_c(1/c)$ and $G_c(1/c)$.
+
+At $b$ the lifted walk has constant forward and backward rates $p,q$, so one
+cycle requires two net steps, each with affinity $A/2$. The strong Markov
+property splits that passage into two independent copies of the single-step
+passage. Consequently \eqref{eq:lowerS}--\eqref{eq:lowerK} select the smaller
+of the one-stage and two-stage biased-walk values, as proposed for lower
+bounds in the discussion of~\cite{wb}, Sections~4.2--4.3. We use the lower-bound
+direction throughout, namely each statistic is at least its infimum.
+The argument here applies to the two-state model.

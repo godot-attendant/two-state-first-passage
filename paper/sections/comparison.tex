@@ -1,0 +1,69 @@
+\pagenext
+\section{Testing the reported transition values}\label{sec:examples}
+In the two-state row of Table~1 of arXiv:2110.14540v1~\cite{wb}, the numerical
+upper-bound switches are $2.84$ for $S$ and $3.27$ for $K$. A strict gain below
+each number suffices to test the proposed interval of uniform optimality.
+The examples below preserve both rate products separately. Neither example needs
+to be a global maximizer.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Quantity & Affinity & Uniform $(u,v,w,z)$ & Competitor $(u,v,w,z)$ & Exact gain\\
+\midrule
+$S^2/A$ & $\log 16$ & $(4,4,1,1)$ & $(6,8/3,1,1)$ &
+$\frac{517277448486}{37242973104875}$\\[3pt]
+$K/A$ & $\log 25$ & $(5,5,1,1)$ & $(8,25/8,1,1)$ &
+$\frac{1220740}{46641747}$\\
+\bottomrule
+\end{tabular}
+\caption{\small The last column is the competitor value minus the uniform value.
+Both inequalities hold for every positive integer target $k$.}
+\label{tab:gains}
+\end{table}
+\noindent
+For the first row, $c=17/15$ and the total rate increases from $10$ to $32/3$.
+Inserting these in \eqref{eq:coords} and \eqref{eq:polys} gives $726/125$ and
+$8672978609664/1489718924195$. For the second row, $c=13/12$ and the two
+totals are $12$ and $105/8$. The normalized values are $33/4$ and
+$1544060611/186566988$. The sign is preserved by multiplication by $A>0$
+and, for $S$, by the positive square root.
+
+Even the comparisons of affinities require no floating-point arithmetic.
+Positive partial sums of the exponential give
+\[
+ 16<\sum_{j=0}^{8}\frac{(278/100)^j}{j!}<\ee^{2.78},\qquad
+ 25<\sum_{j=0}^{10}\frac{(322/100)^j}{j!}<\ee^{3.22}.
+\]
+Hence $\log16<2.78<2.84$ and $\log25<3.22<3.27$. The two witnesses
+contradict uniform optimality up to the numerical entries under the conventions
+of Section~\ref{sec:main}. No inference about the precision or procedure used to
+obtain the entries is needed.
+
+\subsection{How flat is the switch?}
+Let $Q$ stand for $F_c$ or $G_c$, with unconstrained maximizer $v_Q=c$ or
+$\yvert$, respectively. At fixed $A$, the gain over uniformity is
+\begin{equation}\label{eq:flat}
+ Q(\min(b,v_Q))-Q(b)=
+ \begin{cases}
+  0,&b\le v_Q,\\
+  (4c-b)(b-c)^2,&b>v_Q,\ Q=F_c,\\
+  3c(b-\yvert)^2,&b>v_Q,\ Q=G_c.
+ \end{cases}
+\end{equation}
+Since $b$ increases with $A$ and both vertices decrease with strictly negative
+derivatives at the crossings, the two nonzero gains turn on quadratically.
+The envelope values are $C^1$ but not $C^2$ there. Multiplication by $A$
+and taking a positive square root leave that conclusion unchanged.
+
+There is another source of flatness in rate coordinates. Vary
+$(u,v,w,z)=(p\ee^h,p\ee^{-h},q,q)$ at fixed affinity. Then
+$a=a_0+ph^2+O(h^4)$, so
+\[
+  y=b-\frac{4Dpb^2}{a_0^3}h^2+O(h^4).
+\]
+At the corresponding switch, \eqref{eq:gaps} makes the loss of the optimized
+statistic fourth order in $h$. Thus an almost flat numerical profile is consistent
+with a uniquely optimal value of $y$.

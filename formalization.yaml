@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Two-state first passage"
+  description: >-
+    Joint first-passage skewness and excess kurtosis at fixed positive
+    affinity on a two-state Markov ring. Includes sharp bounds, exact
+    transition tests, attainment and recovery of the rescaled transform.
+  authors:
+    - "godot-attendant (publishing account, with OpenAI Codex assistance)"
+  responsible_maintainers:
+    - "godot-attendant"
+  license: "NOASSERTION"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Sharp first-passage bounds for a two-state Markov ring"
+    authors: ["godot-attendant"]
+    id: "https://github.com/godot-attendant/two-state-first-passage/blob/v1.0.0/paper/main.pdf"
+    type: "original-proof"
+    location: "Sections 2–8, with the scope in Section 10"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+    note: "Companion paper developed alongside these proofs. No historical priority claim."
+  - title: "Skewness and kurtosis in stochastic thermodynamics"
+    authors: ["Taylor Wampler", "Andre C. Barato"]
+    id: "https://arxiv.org/abs/2110.14540v1"
+    type: "article"
+    location: "Equations 6–7, two-state generator, Sections 4.2–4.3 and Table 1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Motivates the problem. Comparisons refer to the cited preprint version."
+
+classification:
+  arxiv: ["cond-mat.stat-mech", "math.PR", "math-ph"]
+
+status:
+  scope: >-
+    The Lean definitions begin with marked exponential holding-time
+    integrals. The bounds concern derivatives of the limit of finite
+    first-passage path sums at arbitrary positive integer targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "Passage.physical_envelopes"
+      file: "Passage/Physical.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.physical_joint"
+      file: "Passage/Joint.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.transitions"
+      file: "Passage/Theorem.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.frontier"
+      file: "Passage/Tradeoff.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.lower_envelopes"
+      file: "Passage/Tradeoff.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.lower_attainment"
+      file: "Passage/Endpoints.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.Rates.transform_identified"
+      file: "Passage/Recovery.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.skew_witness"
+      file: "Passage/Examples.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "Passage.kurt_witness"
+      file: "Passage/Examples.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, Lake, Python exact arithmetic and LaTeX"
+      prompting_notes: "A user requested a literature search, formal proof, English paper and public repository."
+  notes: "AI assistance covered the derivation, drafting, code, verification and prior-work search."
+
+fidelity:
+  divergences: >-
+    The marked cycle model uses the natural logarithm of the product
+    ratio as affinity. The probabilistic interpretation, uniqueness of
+    the distribution from the transform, and the general entropy
+    threshold argument in Section 9 remain paper proofs.
+
+review:
+  status: "self-assessed"
+  notes: "No independent peer review or human verification of the modeling correspondence is claimed."
+
+alignment:
+  proof_map: "docs/proof-map.md"
+  audit: "Audit.lean"

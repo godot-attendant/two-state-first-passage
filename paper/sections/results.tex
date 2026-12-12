@@ -1,0 +1,64 @@
+\pagenext
+\section{Model and sharp bounds}\label{sec:main}
+Start at site 1 with cycle count zero. Each departure chooses a link by exponential
+competition, independently of the past given the current site. The diagram displays
+one cell of the chain lifted to the integer cycle count $j$. The two outer nodes have
+the same internal state.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick]
+  \tikzset{site/.style={circle,minimum size=9.5mm,draw=ink,fill=wash,text=ink,inner sep=1pt}}
+  \node[site] (a) at (0,0) {$1_j$};
+  \node[site] (b) at (4,0) {$2_j$};
+  \node[site] (c) at (8,0) {$1_{j+1}$};
+  \draw[->,blue] (a) to[bend left=16] node[above] {$u\quad(0)$} (b);
+  \draw[->,warm] (b) to[bend left=16] node[below] {$z\quad(0)$} (a);
+  \draw[->,blue] (b) to[bend left=16] node[above] {$v\quad(+1)$} (c);
+  \draw[->,warm] (c) to[bend left=16] node[below] {$w\quad(-1)$} (b);
+  \draw[dashed,muted] (-1.6,0)--(a) (c)--(9.6,0);
+\end{tikzpicture}
+\par\small\color{muted}Each label gives a rate and the corresponding change of the cycle count.
+\end{center}
+Assume strictly positive, finite rates. Introduce the products and sums
+\begin{equation}\label{eq:rates}
+ U=uv,\qquad V=wz,\qquad R=uz+wv,\qquad D=U-V>0,\qquad a=u+v+w+z.
+\end{equation}
+The cycle affinity is $A=\log(U/V)$. Thus the entropy count is $A$ times the cycle
+count, with the entropy increment concentrated on one link. Let $T_k$ be the first
+time the count reaches the positive integer $k$. With $\kappa_j=\kappa_j(T_k)$
+denoting cumulants, set
+\begin{equation}\label{eq:SK}
+ S=\sqrt{kA}\,\frac{\kappa_3}{\kappa_2^{3/2}},
+ \qquad K=kA\,\frac{\kappa_4}{\kappa_2^2}.
+\end{equation}
+In particular $\kappa_4$ is the fourth central moment minus $3\kappa_2^2$.
+All subsequent formulas for $K$ concern excess kurtosis. Write $p=\sqrt U$ and
+$q=\sqrt V$, and define
+\begin{align}
+ x&=\frac{p-q}{p+q}=\tanh(A/4),&
+ c&=\frac{U+V}{D}=\coth(A/2),&
+ t&=c-\frac{2D}{a^2},\quad y=\frac1t.\label{eq:coords}\\
+ \LB&=1/c,& b&=2x,& \yvert&=2c-1/c.\label{eq:domain}
+\end{align}
+Here $t$ will be the squared coefficient of variation of $T_1$. Uniform rates mean
+$u=v=p$ and $w=z=q$, with a possibly different rate in each direction.
+
+\begin{theorem}[Joint image and sharp maxima]\label{thm:max}
+For any $A>0$ and integer $k\ge1$, the statistics in \eqref{eq:SK} are independent
+of $k$ and $S>0$. As the four rates vary at fixed $A$, their exact range is
+\begin{equation}\label{eq:image}
+ \left(\frac{S^2}{A},\frac KA\right)=\bigl(F_c(y),G_c(y)\bigr),\qquad \LB<y\le b,
+\end{equation}
+where
+\begin{equation}\label{eq:polys}
+ F_c(y)=y(3c-y)^2,\qquad G_c(y)=3c+6(2c^2-1)y-3cy^2.
+\end{equation}
+The two attained maxima and their unique optimizing parameters are
+\begin{align}
+ S_{\max}&=\sqrt{A F_c(\ys)},& \ys&=\min\{b,c\},\label{eq:Smax}\\
+ K_{\max}&=A G_c(\yk),& \yk&=\min\{b,\yvert\}.\label{eq:Kmax}
+\end{align}
+A common maximizing quadruple exists precisely when $b\le c$. Equality $y=b$
+characterizes the uniform rates.
+\end{theorem}
+The proof occupies Sections~\ref{sec:paths}--\ref{sec:opt}. Section~\ref{sec:inverse}
+gives the converse to \eqref{eq:image} and the full set of efficient parameters.

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=23pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B42}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{muted}{HTML}{4B6276}
+\definecolor{blue}{HTML}{254D8D}
+\definecolor{warm}{HTML}{A44110}
+\definecolor{rulegray}{HTML}{C6D5DF}
+\definecolor{wash}{HTML}{EDF5F5}
+\hypersetup{
+  pdftitle={Sharp first-passage bounds for a two-state Markov ring},
+  pdfauthor={godot-attendant},
+  pdfsubject={Skewness, excess kurtosis and recovery of the rescaled law},
+  pdfkeywords={stochastic thermodynamics, first passage, unicyclic networks, Lean 4},
+  colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=blue,bookmarksnumbered=true
+}
+\newcommand{\repository}{https://github.com/godot-attendant/two-state-first-passage}
+\newcommand{\repo}[2]{\href{\repository/blob/v1.0.0/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\source}[2]{\repo{Passage/#1.lean}{\code{#2}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{\small doi:#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\AS}{A_{\mathrm S}}
+\newcommand{\AK}{A_{\mathrm K}}
+\newcommand{\ys}{y_{\mathrm S}}
+\newcommand{\yk}{y_{\mathrm K}}
+\newcommand{\yvert}{y_\circ}
+\newcommand{\LB}{\ell}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pagenext}{\clearpage}
+\DeclareMathOperator{\atanh}{artanh}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\textcolor{sea}{$\square$}}
+\fancypagestyle{note}{
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{muted}First passage on a two-state ring}
+  \fancyhead[R]{\small\sffamily\color{muted}godot-attendant\enspace / \enspace v1.0.0}
+  \fancyfoot[L]{\small\sffamily\color{muted}Research note\enspace\textperiodcentered\enspace 12 December 2026}
+  \fancyfoot[R]{\sffamily\color{ink}\thepage}
+  \renewcommand{\headrulewidth}{.45pt}\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyfoot[L]{\small\sffamily\color{muted}AI-assisted preprint\enspace\textperiodcentered\enspace No independent peer review}
+  \fancyfoot[R]{\sffamily\color{ink}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.35ex minus -.1ex}{1.2ex}{\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.8ex plus -.2ex minus -.1ex}{.8ex}{\large\bfseries\color{ink}}}
+\makeatother
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.4pt plus .4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\jot}{4pt}
+\raggedbottom
+\pagestyle{note}
+\begin{document}
+\input{sections/opening}
+\input{sections/results}
+\input{sections/paths}
+\input{sections/cumulants}
+\input{sections/optimization}
+\input{sections/recovery}
+\input{sections/lower}
+\input{sections/comparison}
+\input{sections/thresholds}
+\input{sections/verification}
+\input{sections/references}
+\end{document}

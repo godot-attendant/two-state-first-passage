@@ -1,0 +1,19 @@
+A_S = 2.63391579384963341725 (rounded)
+A_K = 3.05714183896199632254 (rounded)
+Lower S crossover = 3.07613482757451948608 (rounded)
+Lower K crossover = 3.52549434807817210093 (rounded)
+
+A = log(16), statistic S^2/A
+  (4, 4, 1, 1)   726/125  ~ 5.808000000000
+  (6, 8/3, 1, 1)   8672978609664/1489718924195  ~ 5.821889263004
+  exact increase: 517277448486/37242973104875
+
+A = log(25), statistic K/A
+  (5, 5, 1, 1)   33/4  ~ 8.250000000000
+  (8, 25/8, 1, 1)   1544060611/186566988  ~ 8.276172690315
+  exact increase: 1220740/46641747
+
+288 integer rate quadruples passed all exact checks.
+Targets: 1, 2, 7 cycles. Also checked global rescaling and site interchange.
+Recovered all 288 variances from the two normalized statistics and the bias.
+Single-jump path sums passed for s = 3/10, 0, -3/20 and budgets 0 through 64.
